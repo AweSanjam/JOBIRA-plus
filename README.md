@@ -462,3 +462,12 @@ MIT
   <img src="assets/mascot/pip_flight_loop.gif" alt="Pip, the courier bird" width="120"><br>
   <sub>Pip delivers. Good luck out there.</sub>
 </p>
+
+## JOBIRA+ additions
+
+Tools added on top of the upstream framework (run from the repo root):
+
+- `tools/answer_rules.py` - reads the polarity of sponsorship and work-authorization screeners, so "authorized to work *without* sponsorship" is answered Yes. Returns `None` for unclear wording so the candidate is asked instead of guessing.
+- `tools/check_postings.py` - checks each `Queued*` row's URL once and reports postings that look expired or removed, before any application time is spent.
+
+Tests: `python3 -m unittest tests.test_answer_rules tests.test_check_postings`
